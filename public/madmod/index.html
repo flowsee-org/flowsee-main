@@ -228,51 +228,46 @@
         <button id="mobileMenuBtn" type="button" aria-label="منو" class="lg:hidden w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:border-limebrand/50 transition">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <a href="#top" class="flex items-center gap-2.5 group">
-          <div class="w-10 h-10 rounded-xl bg-limebrand text-canvas font-black text-base flex items-center justify-center tracking-tighter shadow-lg shadow-limebrand/10 group-hover:scale-105 transition">
-            MM
-          </div>
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <img src="logo.png" alt="MAD MODE Logo" class="w-10 h-10 rounded-xl object-cover bg-white p-0.5 shadow-lg group-hover:scale-105 transition shrink-0" />
           <div class="leading-tight">
-            <div class="font-black text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
+            <div class="font-black text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
               <span>مدمد</span>
               <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-limebrand ltr-num">MAD MODE</span>
             </div>
-            <div class="text-[11px] text-zinc-400 hidden sm:block">مدمدی باش • برج تجارت قزوین</div>
+            <div class="text-[11px] text-zinc-400 hidden sm:block whitespace-nowrap">مدمدی باش • برج تجارت قزوین</div>
           </div>
         </a>
       </div>
 
-      <!-- Center: Clean 4-Item Navigation (Hick's Law) -->
+      <!-- Center: Main Product Categories Only -->
       <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-zinc-300" aria-label="ناوبری اصلی">
-        <a href="#reels-section" class="px-3.5 py-2 rounded-xl hover:bg-white/5 hover:text-limebrand transition inline-flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-violetbrand animate-pulse"></span>
-          <span>دیده‌شده در ریلز</span>
-        </a>
-        <a href="#catalog-section" data-nav-cat="اکسسوری" class="nav-cat-link px-3.5 py-2 rounded-xl hover:bg-white/5 hover:text-white transition">اکسسوری و رینگ</a>
-        <a href="#catalog-section" data-nav-cat="پوشاک" class="nav-cat-link px-3.5 py-2 rounded-xl hover:bg-white/5 hover:text-white transition">پوشاک خیابانی</a>
-        <a href="#bundle-section" class="px-3.5 py-2 rounded-xl hover:bg-white/5 hover:text-limebrand transition">ست کن ببر (۱۵٪ تخفیف)</a>
+        <a href="#catalog-section" data-nav-cat="اکسسوری" class="nav-cat-link px-3 py-2 rounded-xl hover:bg-white/5 hover:text-limebrand transition whitespace-nowrap shrink-0">اکسسوری و رینگ</a>
+        <a href="#catalog-section" data-nav-cat="پوشاک" class="nav-cat-link px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition whitespace-nowrap shrink-0">پوشاک و جوراب</a>
+        <a href="#catalog-section" data-nav-cat="کیف" class="nav-cat-link px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition whitespace-nowrap shrink-0">کیف و بادی‌بگ</a>
+        <a href="#catalog-section" data-nav-cat="دکوراسیون" class="nav-cat-link px-3 py-2 rounded-xl hover:bg-white/5 hover:text-white transition whitespace-nowrap shrink-0">دکوراسیون و فیگور</a>
       </nav>
 
-      <!-- Left: Search, Wishlist, Cart -->
-      <div class="flex items-center gap-2">
+      <!-- Left: Search, Theme, Wishlist, Cart -->
+      <div class="flex items-center gap-2 shrink-0">
         <div class="hidden md:flex items-center relative">
           <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute right-3.5 pointer-events-none"></i>
-          <input id="headerSearchInput" type="search" placeholder="جستجو در ۱٬۰۰۰+ محصول..." class="w-52 xl:w-64 h-11 pr-10 pl-3 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-limebrand/60 transition" />
+          <input id="headerSearchInput" type="search" placeholder="جستجو در ۱٬۰۰۰+ محصول..." class="w-48 xl:w-60 h-11 pr-10 pl-3 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-limebrand/60 transition" />
         </div>
 
-        <button id="themeToggleBtn" type="button" aria-label="تغییر تم روشن و تاریک" title="دارک مود / لایت مود" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:border-limebrand/50 transition">
+        <button id="themeToggleBtn" type="button" aria-label="تغییر تم روشن و تاریک" title="دارک مود / لایت مود" class="w-11 h-11 shrink-0 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:border-limebrand/50 transition">
           <i id="themeIconSun" data-lucide="sun" class="w-5 h-5 hidden"></i>
           <i id="themeIconMoon" data-lucide="moon" class="w-5 h-5"></i>
         </button>
 
-        <button id="wishlistFilterBtn" type="button" aria-label="علاقه‌مندی‌ها" class="relative w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:border-limebrand/50 transition">
+        <button id="wishlistFilterBtn" type="button" aria-label="علاقه‌مندی‌ها" class="relative w-11 h-11 shrink-0 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:border-limebrand/50 transition">
           <i data-lucide="heart" class="w-5 h-5"></i>
           <span id="wishlistBadge" class="hidden absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1 rounded-full bg-violetbrand text-white text-[11px] font-bold flex items-center justify-center">۰</span>
         </button>
 
-        <button id="openCartBtn" type="button" class="relative h-11 px-3.5 sm:px-4 rounded-xl bg-limebrand text-canvas font-bold text-sm inline-flex items-center gap-2 hover:brightness-95 active:scale-[0.98] transition shadow-lg shadow-limebrand/15">
-          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">سبد خرید</span>
+        <button id="openCartBtn" type="button" class="relative h-11 px-3.5 sm:px-4 shrink-0 whitespace-nowrap rounded-xl bg-limebrand text-canvas font-bold text-sm inline-flex items-center gap-2 hover:brightness-95 active:scale-[0.98] transition shadow-lg shadow-limebrand/15">
+          <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+          <span class="hidden sm:inline whitespace-nowrap">سبد خرید</span>
           <span id="cartCountBadge" class="min-w-[22px] h-[22px] px-1.5 rounded-lg bg-canvas text-limebrand text-xs font-extrabold flex items-center justify-center">۰</span>
         </button>
       </div>
@@ -436,12 +431,15 @@
 
           <div class="flex flex-wrap items-center gap-2.5">
             <label for="sortSelect" class="sr-only">مرتب‌سازی</label>
-            <select id="sortSelect" class="h-11 px-3.5 rounded-xl bg-surface border border-white/10 text-sm text-zinc-200 focus:outline-none focus:border-limebrand/60">
-              <option value="featured">پرفروش‌ترین و ترند</option>
-              <option value="price-asc">ارزان‌ترین</option>
-              <option value="price-desc">گران‌ترین</option>
-              <option value="newest">جدیدترین‌ها</option>
-            </select>
+            <div class="relative">
+              <select id="sortSelect" class="appearance-none h-11 pr-4 pl-10 rounded-xl bg-surface border border-white/15 text-sm font-bold text-zinc-200 cursor-pointer focus:outline-none focus:border-limebrand/60 transition">
+                <option value="featured">پرفروش‌ترین و ترند</option>
+                <option value="price-asc">ارزان‌ترین</option>
+                <option value="price-desc">گران‌ترین</option>
+                <option value="newest">جدیدترین‌ها</option>
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
           </div>
         </div>
 
@@ -483,7 +481,7 @@
     <section id="bundle-section" class="py-10 sm:py-14 border-y border-white/10 bg-surface/60">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="rounded-3xl bg-gradient-to-l from-card via-surface to-card border border-limebrand/25 p-6 sm:p-8 lg:p-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div class="lg:col-span-5 space-y-4">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limebrand/15 text-limebrand text-xs font-bold">
                 <i data-lucide="layers" class="w-3.5 h-3.5"></i>
@@ -550,14 +548,14 @@
 
     <!-- UGC Social Proof & Qazvin Showroom -->
     <section class="py-10 sm:py-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- Customer Reviews -->
-        <div class="lg:col-span-7 space-y-4">
+        <div class="lg:col-span-7 flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <h2 class="text-xl sm:text-2xl font-black text-white">صدای مدمدی‌ها (رضایت واقعی مشتریان)</h2>
-            <span class="text-xs font-bold text-limebrand bg-limebrand/10 px-2.5 py-1 rounded-lg">امتیاز ۵ / ۵ ترب</span>
+            <span class="text-xs font-bold text-limebrand bg-limebrand/10 px-2.5 py-1 rounded-lg whitespace-nowrap">امتیاز ۵ / ۵ ترب</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
             <div class="rounded-2xl bg-surface border border-white/10 p-5 space-y-3">
               <div class="flex items-center justify-between">
                 <div class="font-bold text-sm text-white">دانیال رستمی</div>
@@ -1776,14 +1774,18 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
-      // Delegate click on product cards to open full Product Detail Page
-      document.getElementById('productGrid').addEventListener('click', (e) => {
-        const trigger = e.target.closest('.quick-view-trigger');
-        if (trigger && !e.target.closest('.wish-btn')) {
-          e.stopImmediatePropagation();
-          openProductDetail(Number(trigger.getAttribute('data-id')));
-        }
-      }, true);
+      // Delegate click on product cards & reels cards to open full Product Detail Page
+      ['productGrid', 'reelsGrid'].forEach(gridId => {
+        const el = document.getElementById(gridId);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          const trigger = e.target.closest('.quick-view-trigger');
+          if (trigger && !e.target.closest('.wish-btn') && !e.target.closest('.add-btn')) {
+            e.stopImmediatePropagation();
+            openProductDetail(Number(trigger.getAttribute('data-id')));
+          }
+        }, true);
+      });
 
       window.addEventListener('hashchange', () => {
         const m = window.location.hash.match(/^#product=(\d+)/);
