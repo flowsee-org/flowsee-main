@@ -32,6 +32,51 @@ def verify_shopero_case_study(sha):
     raise RuntimeError('Shopero case study was not available after deployment: ' + str(last_error))
 
 
+def write_private_key(raw, path):
+    """Write the SSH private key in a form ssh-keygen can actually parse.
+
+    The Actions secret can arrive with escaped newlines, stray quotes, a mangled
+    body or base64-wrapped. Try each repair and keep the first one ssh-keygen
+    accepts, so a bad secret fails with a clear message instead of libcrypto.
+    """
+    text = raw.replace('\r\n', '\n').replace('\r', '\n').strip()
+    candidates = []
+
+    def add(value):
+        if value and value not in candidates:
+            candidates.append(value)
+
+    add(text)
+    add(text.replace('\\n', '\n'))
+    for base in list(candidates):
+        add(base.strip().strip('"').strip("'"))
+    for base in list(candidates):
+        if '-----BEGIN' in base and '-----END' in base:
+            rest = base.split('-----BEGIN', 1)[1]
+            kind, rest = rest.split('-----', 1)
+            body = ''.join(rest.split('-----END', 1)[0].split())
+            wrapped = '\n'.join(body[i:i + 70] for i in range(0, len(body), 70))
+            add('-----BEGIN' + kind + '-----' + '\n' + wrapped + '\n-----END' + kind + '-----' + '\n')
+    for base in list(candidates):
+        try:
+            decoded = base64.b64decode(base, validate=True).decode()
+        except Exception:
+            continue
+        if 'PRIVATE KEY' in decoded:
+            add(decoded)
+    problems = []
+    for candidate in candidates:
+        path.write_text(candidate if candidate.endswith('\n') else candidate + '\n')
+        check = subprocess.run(['ssh-keygen', '-y', '-f', str(path)],
+                               capture_output=True, text=True)
+        if check.returncode == 0:
+            return check.stdout
+        problems.append(check.stderr.strip())
+    raise RuntimeError('SSH_PRIVATE_KEY could not be parsed in any known form; '
+                       're-add the secret as the full OpenSSH private key. '
+                       + ' | '.join(problems[:3]))
+
+
 def main():
     sha = os.environ['GITHUB_SHA']
     payload = json.dumps({
@@ -42,7 +87,7 @@ def main():
     }, sort_keys=True).encode()
     with tempfile.TemporaryDirectory() as directory:
         key = Path(directory) / 'key'
-        key.write_text(os.environ.pop('SSH_PRIVATE_KEY').replace('\r', '').strip() + '\n')
+        write_private_key(os.environ.pop('SSH_PRIVATE_KEY'), key)
         key.chmod(0o600)
         # ssh-keygen -Y sign needs the matching public key beside the private key.
         derived = subprocess.run(['ssh-keygen', '-y', '-f', str(key)],
