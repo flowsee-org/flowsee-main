@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('content')
-@push('styles')<link rel="stylesheet" href="{{ asset('assets/css/e-learning.css') }}?v={{ filemtime(public_path('assets/css/e-learning.css')) }}">@endpush
+@push('styles')<link rel="stylesheet" href="{{ asset('assets/css/e-learning.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/e-learning.css') }}">@endpush
 
 <a class="skip-link" href="#learning-main">رفتن به محتوای اصلی</a>
 <header class="learning-topbar">

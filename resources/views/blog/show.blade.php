@@ -14,7 +14,7 @@
 @endsection
 @endif
 @section('content')
-@push('styles')<link rel="stylesheet" href="{{ asset('assets/css/blog.css') }}?v={{ filemtime(public_path('assets/css/blog.css')) }}">@endpush
+@push('styles')<link rel="stylesheet" href="{{ asset('assets/css/blog.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/blog.css') }}">@endpush
 @php
     $homeUrl = $isEnglish ? '/en' : '/';
     $technologyUrl = $isEnglish ? '/en#technology-stacks' : route('blog.index', ['category' => $post->category->slug]);
@@ -22,7 +22,7 @@
 @endphp
 <a class="skip-link" href="#article-main">{{ $articleUi['skip'] }}</a>
 <header class="blog-topbar">
-    <a href="{{ $homeUrl }}" class="blog-brand" aria-label="{{ $articleUi['brand'] }}"><img class="blog-brand-logo" src="{{ asset('favicon.svg') }}?v={{ filemtime(public_path('favicon.svg')) }}" width="48" height="48" alt="" loading="eager" decoding="async"></a>
+    <a href="{{ $homeUrl }}" class="blog-brand" aria-label="{{ $articleUi['brand'] }}"><img class="blog-brand-logo" src="{{ asset('favicon.svg') }}?v={{ \App\Support\AssetVersion::hash('favicon.svg') }}" width="48" height="48" alt="" loading="eager" decoding="async"></a>
     <nav aria-label="{{ $articleUi['blog'] }}"><a href="{{ $homeUrl }}">{{ $articleUi['home'] }}</a><a href="{{ $technologyUrl }}" aria-current="page">{{ $articleUi['blog'] }}</a><a href="{{ $homeUrl }}#portfolio">{{ $articleUi['portfolio'] }}</a><a href="{{ $homeUrl }}#services">{{ $articleUi['services'] }}</a></nav>
     <div class="blog-header-actions"><div class="header-controls blog-header-controls" role="group" aria-label="{{ $isEnglish ? 'Language and appearance' : 'زبان و ظاهر' }}"><a class="language-control" href="{{ $languageUrl }}" lang="{{ $isEnglish ? 'fa' : 'en' }}" aria-label="{{ $isEnglish ? 'تغییر به فارسی' : 'Switch to English' }}" title="{{ $isEnglish ? 'فارسی' : 'English' }}">{{ $isEnglish ? 'FA' : 'EN' }}</a><button type="button" class="theme-toggle" data-theme-toggle aria-label="{{ $articleUi['theme_dark'] }}" title="{{ $articleUi['theme_dark'] }}" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-icon-sun" cx="12" cy="12" r="4"/><path class="theme-icon-sun" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/><path class="theme-icon-moon" d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg><span class="sr-only" data-theme-label>{{ $articleUi['theme_dark'] }}</span></button></div><a class="blog-top-cta" href="{{ $homeUrl }}#contact-dialog">{{ $articleUi['consultation'] }}</a></div>
 </header>

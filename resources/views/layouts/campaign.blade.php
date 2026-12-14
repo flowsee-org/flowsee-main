@@ -19,7 +19,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/IRANSansX-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/IRANSansX-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ asset('assets/css/qazvin-beauty.css') }}?v={{ filemtime(public_path('assets/css/qazvin-beauty.css')) }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/qazvin-beauty.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/qazvin-beauty.css') }}">
   @php
     $campaignStructuredData = [
       '@context' => 'https://schema.org',
@@ -43,6 +43,6 @@
 </head>
 <body>
   @yield('content')
-  <script defer src="{{ asset('assets/js/qazvin-beauty.js') }}?v={{ filemtime(public_path('assets/js/qazvin-beauty.js')) }}"></script>
+  <script defer src="{{ asset('assets/js/qazvin-beauty.js') }}?v={{ \App\Support\AssetVersion::hash('assets/js/qazvin-beauty.js') }}"></script>
 </body>
 </html>

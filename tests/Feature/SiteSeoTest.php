@@ -90,7 +90,7 @@ class SiteSeoTest extends TestCase
         $response = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('https://flowsee.ir/projects/published')->assertSee('https://flowsee.ir/en')
             ->assertSee('https://flowsee.ir/qazvin-beauty')->assertSee('https://flowsee.ir/product/e-learning')
-            ->assertDontSee('/projects/draft')->assertDontSee('/projects/inactive')->assertDontSee('/projects/mapi-shop');
+            ->assertDontSee('/projects/draft')->assertDontSee('/projects/inactive')->assertSee('https://flowsee.ir/projects/mapi-shop');
         $this->assertNotFalse(simplexml_load_string($response->getContent()));
         $this->get('/en/projects/published')->assertStatus(301)->assertRedirect('/projects/published');
         $this->get('/en/projects/draft')->assertNotFound();

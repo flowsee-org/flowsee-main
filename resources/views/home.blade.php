@@ -1,6 +1,6 @@
 @extends('layouts.site')
 @section('content')
-@push('styles')<link rel="stylesheet" href="{{ asset('assets/css/blog.css') }}?v={{ filemtime(public_path('assets/css/blog.css')) }}">@endpush
+@push('styles')<link rel="stylesheet" href="{{ asset('assets/css/blog.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/blog.css') }}">@endpush
 
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol><symbol id="i-arrow-ul" viewBox="0 0 24 24"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 17 7 7 17 7"></polyline></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></symbol><symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></symbol><symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></symbol></defs></svg>
 <a class="skip-link" href="#main" data-od-id="skip-navigation">{{ __('رفتن به محتوای اصلی') }}</a>
@@ -19,7 +19,7 @@
 @if($featuredProject)
 @php($project = $featuredProject)
 @php($projectCopy = $portfolioCopy[$project->slug])
-@php($projectLink = $project->has_case_study && $project->caseStudy?->is_published ? ($project->slug === 'mapi-shop' ? route('home', ['case' => $project->slug]) : route('projects.show', $project->slug)) : null)
+@php($projectLink = $project->has_case_study && $project->caseStudy?->is_published ? route('projects.show', $project->slug) : null)
 <{{ $projectLink ? 'a' : 'button' }} class="project-card featured-project" @if($projectLink) href="{{ $projectLink }}" @else type="button" @endif data-project-slug="{{ $project->slug }}" data-od-id="project-{{ $project->slug }}" aria-label="{{ $project->has_case_study ? __('مشاهدهٔ کیس‌استادی :name', ['name' => $projectCopy['name']]) : $projectCopy['name'] }}">
 <span class="project-visual">
 <img class="project-image" src="{{ \App\Support\WebsiteMediaUrl::previewFor($project->cover_image) }}" @if($previewSrcset = \App\Support\WebsiteMediaUrl::previewSrcsetFor($project->cover_image)) srcset="{{ $previewSrcset }}" sizes="(max-width: 649px) calc(100vw - 40px), (max-width: 899px) 50vw, 1120px" @endif width="1200" height="630" alt="{{ __('نمونه‌کار :name، استودیو فلوسی', ['name' => $projectCopy['name']]) }}" loading="lazy" decoding="async">
@@ -39,7 +39,7 @@
 <div class="project-carousel-track" id="project-carousel-track" tabindex="0" aria-label="{{ __('مرور نمونه‌کارهای بیشتر') }}">
 @foreach($otherProjects as $project)
 @php($projectCopy = $portfolioCopy[$project->slug])
-@php($projectLink = $project->has_case_study && $project->caseStudy?->is_published ? ($project->slug === 'mapi-shop' ? route('home', ['case' => $project->slug]) : route('projects.show', $project->slug)) : null)
+@php($projectLink = $project->has_case_study && $project->caseStudy?->is_published ? route('projects.show', $project->slug) : null)
 <{{ $projectLink ? 'a' : 'button' }} class="project-card" @if($projectLink) href="{{ $projectLink }}" @else type="button" @endif data-project-slug="{{ $project->slug }}" data-od-id="project-{{ $project->slug }}" aria-label="{{ $project->has_case_study ? __('مشاهدهٔ کیس‌استادی :name', ['name' => $projectCopy['name']]) : $projectCopy['name'] }}">
 <span class="project-visual"><img class="project-image" src="{{ \App\Support\WebsiteMediaUrl::previewFor($project->cover_image) }}" @if($previewSrcset = \App\Support\WebsiteMediaUrl::previewSrcsetFor($project->cover_image)) srcset="{{ $previewSrcset }}" sizes="(max-width: 649px) calc(100vw - 40px), (max-width: 899px) 50vw, 1120px" @endif width="1200" height="630" alt="{{ __('نمونه‌کار :name، استودیو فلوسی', ['name' => $projectCopy['name']]) }}" loading="lazy" decoding="async"></span>
 <span class="project-copy">

@@ -58,9 +58,9 @@ try {
 
 
 
-<link rel="preload" href="{{ asset('assets/css/site.css') }}?v={{ filemtime(public_path('assets/css/site.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<link rel="preload" href="{{ asset('assets/css/mobile.css') }}?v={{ filemtime(public_path('assets/css/mobile.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v={{ filemtime(public_path('assets/css/site.css')) }}"><link rel="stylesheet" href="{{ asset('assets/css/mobile.css') }}?v={{ filemtime(public_path('assets/css/mobile.css')) }}"></noscript>
+<link rel="preload" href="{{ asset('assets/css/site.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/site.css') }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="{{ asset('assets/css/mobile.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/mobile.css') }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/site.css') }}"><link rel="stylesheet" href="{{ asset('assets/css/mobile.css') }}?v={{ \App\Support\AssetVersion::hash('assets/css/mobile.css') }}"></noscript>
 @stack('styles')
 <script type="application/ld+json">@json($structuredData)</script>
 </head>
@@ -79,5 +79,5 @@ try {
 @endunless
 @yield('content')
 @if(app()->getLocale() === 'en')<script>window.flowseeTranslations = @json(\Illuminate\Support\Facades\Lang::get('client'));</script>@endif
-@unless(request()->routeIs('product.e-learning'))<script defer src="{{ asset('assets/js/site.js') }}?v={{ filemtime(public_path('assets/js/site.js')) }}"></script>@endunless
+@unless(request()->routeIs('product.e-learning'))<script defer src="{{ asset('assets/js/site.js') }}?v={{ \App\Support\AssetVersion::hash('assets/js/site.js') }}"></script>@endunless
 </body></html>
