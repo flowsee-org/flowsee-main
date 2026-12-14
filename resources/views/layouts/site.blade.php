@@ -1,13 +1,6 @@
 <!DOCTYPE html><html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'en' ? 'ltr' : 'rtl' }}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="UAQcvYOs7dLeVV987bTILlMz0EU8I0LTdyOlBlKpfeA">
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ywjxxggyxf");
-</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="description" content="{!! e($__env->yieldContent('meta_description', $pageDescription ?? 'Flowsee (استودیو فلوسی)؛ استودیوی طراحی برند و تجربهٔ دیجیتال. طراحی هویت بصری، بازاریابی دیجیتال و توسعهٔ نرم‌افزار.'), false) !!}">
 <link rel="canonical" href="{!! e($__env->yieldContent('canonical_url', $pageUrl ?? 'https://flowsee.ir/'), false) !!}">
@@ -80,4 +73,16 @@ try {
 @yield('content')
 @if(app()->getLocale() === 'en')<script>window.flowseeTranslations = @json(\Illuminate\Support\Facades\Lang::get('client'));</script>@endif
 @unless(request()->routeIs('product.e-learning'))<script defer src="{{ asset('assets/js/site.js') }}?v={{ \App\Support\AssetVersion::hash('assets/js/site.js') }}"></script>@endunless
+<script>
+    // Clarity loads after the page is interactive so it never competes with first paint.
+    (function(c,l,a,r,i){
+        function load(){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        }
+        if (document.readyState === 'complete') { load(); }
+        else { window.addEventListener('load', load, { once: true }); }
+    })(window, document, "clarity", "script", "ywjxxggyxf");
+</script>
 </body></html>
