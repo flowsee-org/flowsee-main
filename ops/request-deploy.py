@@ -44,6 +44,13 @@ def main():
         key = Path(directory) / 'key'
         key.write_text(os.environ.pop('SSH_PRIVATE_KEY').replace('\r', '').strip() + '\n')
         key.chmod(0o600)
+        # ssh-keygen -Y sign needs the matching public key beside the private key.
+        derived = subprocess.run(['ssh-keygen', '-y', '-f', str(key)],
+                                 capture_output=True, text=True)
+        if derived.returncode:
+            raise RuntimeError('ssh-keygen could not derive the public key: '
+                               + derived.stderr.strip())
+        Path(str(key) + '.pub').write_text(derived.stdout)
         message = Path(directory) / 'request'
         message.write_bytes(payload)
         signing = subprocess.run(['ssh-keygen', '-Y', 'sign', '-f', str(key), '-n',
