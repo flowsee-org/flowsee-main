@@ -108,7 +108,7 @@
 <footer class="site-footer" data-od-id="footer">
 <div class="container footer-inner">
 <a class="footer-brand" href="#top" aria-label="بازگشت به ابتدای صفحه" data-od-id="footer-brand">
-<img src="/assets/footer-imgUnion.svg" alt="فلوسی" width="92" height="94">
+<img src="/assets/footer-imgUnion.svg" alt="فلوسی" width="92" height="94" loading="lazy" decoding="async">
 </a>
 <nav class="footer-nav" aria-label="پیوندهای پایین صفحه" data-od-id="footer-navigation">
 <a href="#portfolio">{{ __('نمونه‌کارها') }}</a>
