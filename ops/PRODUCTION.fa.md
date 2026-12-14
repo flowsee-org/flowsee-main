@@ -68,3 +68,9 @@ runuser -u www-data -- /usr/bin/php8.4 artisan cache:forget flowsee.home.service
 
 `php artisan db:seed` بدون class در این مخزن، DatabaseSeeder را اجرا می‌کند که رکوردهای موجود سایت و لیدها را پاک می‌کند؛ روی production اجرا نشود.
 Seeder مقاله‌ها با نام `ProgrammingStackArticlesSeeder` مشخص است، اما اجرای دوبارهٔ آن مقاله‌های هم‌نام را به متن seed برمی‌گرداند. برای ویرایش روزمرهٔ مقاله‌ها از پنل استودیو استفاده کنید.
+
+## کش فایل‌های استاتیک
+
+فایل `ops/nginx-cache.conf` را داخل بلوک HTTPS دامنه در nginx اضافه کنید و یک بار `nginx -t && systemctl reload nginx` بزنید.
+این فایل برای CSS و JS و تصاویر و فونت یک سال کش immutable می‌گذارد و HTML را no-cache نگه می‌دارد.
+بدون این تنظیم، هر بازدید همهٔ فایل‌ها را دوباره دانلود می‌کند.

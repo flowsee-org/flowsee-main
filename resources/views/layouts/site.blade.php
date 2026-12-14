@@ -60,7 +60,7 @@ try {
 
 <link rel="preload" href="{{ asset('assets/css/site.css') }}?v={{ filemtime(public_path('assets/css/site.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="preload" href="{{ asset('assets/css/mobile.css') }}?v={{ filemtime(public_path('assets/css/mobile.css')) }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{{ asset('assets/css/site.css') }}"><link rel="stylesheet" href="{{ asset('assets/css/mobile.css') }}"></noscript>
+<noscript><link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v={{ filemtime(public_path('assets/css/site.css')) }}"><link rel="stylesheet" href="{{ asset('assets/css/mobile.css') }}?v={{ filemtime(public_path('assets/css/mobile.css')) }}"></noscript>
 @stack('styles')
 <script type="application/ld+json">@json($structuredData)</script>
 </head>
