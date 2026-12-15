@@ -68,7 +68,7 @@ class FlowseePageTest extends TestCase
             ->assertSee('class="required-marker"', false)
             ->assertSee('data-theme-toggle', false)
             ->assertSee('flowsee-theme', false)
-            ->assertSee('assets/css/mobile.css', false)->assertSee('assets/js/site.js', false)->assertSee('hero-logo-glass', false)->assertDontSee('<model-viewer', false)->assertSee('felosi-logo-sculpture.png', false);
+            ->assertSee('assets/css/mobile.css', false)->assertSee('assets/js/site.js', false)->assertSee('hero-logo-glass', false)->assertDontSee('<model-viewer', false)->assertSee('felosi-logo-sculpture-1254.webp', false);
         $this->assertSame(1, substr_count($response->getContent(), 'assets/js/site.js'));
         $this->assertStringContainsString('flowsee-theme', file_get_contents(public_path('assets/js/site.js')));
     }
