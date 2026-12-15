@@ -71,6 +71,11 @@ def main(sha):
                 shutil.rmtree(release / 'storage')
                 (release / 'storage').symlink_to(SHARED / 'storage', target_is_directory=True)
                 (release / '.env').symlink_to(SHARED / '.env')
+                # Laravel's public disk must be reachable at /storage on the web root.
+                public_disk = SHARED / 'storage/app/public'
+                public_disk.mkdir(parents=True, exist_ok=True)
+                (release / 'public/storage').unlink(missing_ok=True)
+                (release / 'public/storage').symlink_to(public_disk, target_is_directory=True)
                 run(PHP, '/usr/bin/composer', 'install', '--no-dev', '--prefer-dist',
                     '--no-interaction', '--optimize-autoloader', cwd=release)
                 run(PHP, 'artisan', 'migrate', '--force', cwd=release)

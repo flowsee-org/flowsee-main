@@ -3,7 +3,8 @@
 <a class="blog-card {{ ($bento ?? false) ? 'blog-bento-card '.($featured ? 'blog-bento-large' : '') : ($featured ? 'blog-card-featured' : '') }}" href="{{ route($isEnglishStackGuide ? 'blog.show.en' : 'blog.show', $post->slug) }}">
     <span class="blog-card-image">
         @if($post->cover_image)
-            <img src="{{ \App\Support\WebsiteMediaUrl::for($post->cover_image) }}" alt="{{ $post->cover_alt ?: $post->title }}" loading="lazy" decoding="async">
+            @php($cardDims = \App\Support\WebsiteMediaUrl::dimensionsFor($post->cover_image, 1120, 700))
+            <img src="{{ \App\Support\WebsiteMediaUrl::for($post->cover_image) }}" alt="{{ $post->cover_alt ?: $post->title }}" width="{{ $cardDims[0] }}" height="{{ $cardDims[1] }}" loading="lazy" decoding="async">
         @else
             <span class="blog-card-art" aria-hidden="true"><span>F</span></span>
         @endif
