@@ -18,7 +18,6 @@ return new class extends Migration
             $table->index(['is_published', 'published_at'], 'blog_posts_published_at_index');
             $table->index(['is_featured', 'published_at'], 'blog_posts_featured_published_index');
             $table->index('blog_category_id', 'blog_posts_category_id_index');
-            $table->index('views', 'blog_posts_views_index');
         });
 
         Schema::table('projects', function (Blueprint $table) {
@@ -32,7 +31,6 @@ return new class extends Migration
             $table->dropIndex('blog_posts_published_at_index');
             $table->dropIndex('blog_posts_featured_published_index');
             $table->dropIndex('blog_posts_category_id_index');
-            $table->dropIndex('blog_posts_views_index');
         });
 
         Schema::table('projects', function (Blueprint $table) {
