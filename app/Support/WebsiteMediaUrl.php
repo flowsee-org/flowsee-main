@@ -55,6 +55,12 @@ class WebsiteMediaUrl
         return config('website-media.previews', [])[ltrim($path, '/')] ?? null;
     }
 
+    /** The public disk is only reachable on the web when public/storage points at it. */
+    private static function publicDiskIsServed(): bool
+    {
+        return file_exists(public_path('storage'));
+    }
+
     public static function for(?string $path): string
     {
         if (! $path) {
@@ -80,7 +86,7 @@ class WebsiteMediaUrl
         // Uploaded media lives on the public disk, but a row can outlive its file
         // (an import, a wiped storage volume). Serving a 404 there breaks the
         // card and the share preview, so fall back to the bundled brand cover.
-        if (! Storage::disk('public')->exists($path)) {
+        if (! self::publicDiskIsServed() || ! Storage::disk('public')->exists($path)) {
             return asset(self::FALLBACK_COVER);
         }
 
