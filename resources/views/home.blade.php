@@ -92,7 +92,7 @@
 
 <section class="home-blog" id="blog" aria-labelledby="home-blog-title">
 <div class="section-heading"><div><span class="eyebrow">{{ __('مجلهٔ فلوسی') }}</span><h2 id="home-blog-title">{{ __('ایده‌هایی برای رشد بهتر.') }}</h2></div><a class="portfolio-view-all" href="{{ route('blog.index') }}">{{ __('ui.all_articles') }} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-@if($blogPosts->isNotEmpty())<div class="blog-grid home-blog-grid">@foreach($blogPosts as $index => $post)@include('blog._card', ['post' => $post, 'featured' => $index === 0])@endforeach</div>@else<div class="home-blog-empty"><span>{{ __('دانش، تجربه و طراحی') }}</span><p>{{ __('مقاله‌های تازهٔ فلوسی به‌زودی در این بخش منتشر می‌شوند.') }}</p><a href="{{ route('blog.index') }}">{{ __('ورود به بلاگ') }} ↗</a></div>@endif
+@if($blogPosts->isNotEmpty())<div class="blog-grid home-blog-grid">@foreach($blogPosts as $index => $post)@include('blog._card', ['post' => $post, 'featured' => false, 'pick' => $index === 0])@endforeach</div>@else<div class="home-blog-empty"><span>{{ __('دانش، تجربه و طراحی') }}</span><p>{{ __('مقاله‌های تازهٔ فلوسی به‌زودی در این بخش منتشر می‌شوند.') }}</p><a href="{{ route('blog.index') }}">{{ __('ورود به بلاگ') }} ↗</a></div>@endif
 </section>
 
 <section class="about" id="about" aria-labelledby="about-title" data-od-id="about">

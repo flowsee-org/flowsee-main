@@ -8,7 +8,7 @@
         @else
             <span class="blog-card-art" aria-hidden="true"><span>F</span></span>
         @endif
-        @if($featured)<span class="blog-card-featured-label">{{ $isEnglishStackGuide ? 'Flowsee pick' : 'پیشنهاد فلوسی' }}</span>@endif
+        @if($featured || ($pick ?? false))<span class="blog-card-featured-label">{{ $isEnglishStackGuide ? 'Flowsee pick' : 'پیشنهاد فلوسی' }}</span>@endif
     </span>
     <span class="blog-card-copy">
         <span class="blog-card-meta"><span>{{ $isEnglishStackGuide ? 'Development technologies' : $post->category?->name }}</span><time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('j F Y') }}</time></span>
