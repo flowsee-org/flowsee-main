@@ -83,6 +83,13 @@ class WebsiteMediaUrl
             return asset($path);
         }
 
+        // An article keeps its own artwork even when the upload behind the row
+        // is gone: the bundled cover is matched by the stored file name.
+        $bundled = config('website-media.blog_covers', [])[pathinfo($path, PATHINFO_FILENAME)] ?? null;
+        if ($bundled) {
+            return asset($bundled);
+        }
+
         // Uploaded media lives on the public disk, but a row can outlive its file
         // (an import, a wiped storage volume). Serving a 404 there breaks the
         // card and the share preview, so fall back to the bundled brand cover.

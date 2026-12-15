@@ -1,6 +1,14 @@
 <?php
 
 return [
+    // Real article covers, committed with the site. The rows in the database
+    // still point at uploads that no longer exist on the server, so the stored
+    // basename is mapped to the bundled artwork instead of the brand fallback.
+    'blog_covers' => [
+        '723d79dd-714c-405c-8c30-a76a4cf3da77' => 'assets/blog-covers/brand-identity.webp',
+        'a844fd0b-96ce-469d-9cc9-58bf05f67ddc' => 'assets/blog-covers/digital-strategy.webp',
+        'b6f03388-00ca-4ef4-bdb0-a4736cf3eaa1' => 'assets/blog-covers/content-marketing.webp',
+    ],
     'stack_sprite' => 'assets/stack-logos.ad29e05944.svg',
     'stack_symbols' => [
         'javascript-guide' => 'javascript',
