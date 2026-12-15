@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Storage;
 
 class WebsiteMediaUrl
 {
+    /** Bundled cover used when a stored media file is missing. */
+    private const FALLBACK_COVER = 'assets/flowsee-social.jpg';
+
     public static function dimensionsFor(?string $path, int $width = 1920, int $height = 1080): array
     {
         $key = ltrim((string) parse_url($path ?? '', PHP_URL_PATH), '/');
@@ -72,6 +75,13 @@ class WebsiteMediaUrl
         // content is stored on Laravel's public storage disk.
         if (str_starts_with($path, 'assets/') || preg_match('/^\d+\.jpg$/i', $path)) {
             return asset($path);
+        }
+
+        // Uploaded media lives on the public disk, but a row can outlive its file
+        // (an import, a wiped storage volume). Serving a 404 there breaks the
+        // card and the share preview, so fall back to the bundled brand cover.
+        if (! Storage::disk('public')->exists($path)) {
+            return asset(self::FALLBACK_COVER);
         }
 
         return Storage::disk('public')->url($path);

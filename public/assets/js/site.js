@@ -50,10 +50,10 @@ const projectBySlug=new Map(websiteProjects.map(project=>[project.slug,project])
 // Rich fields are sanitized by the CaseStudy models before JSON serialization.
 const richNode=(className,html)=>{const node=document.createElement("div");node.className="rich-content "+className;node.innerHTML=html||"";return node};
 const textNode=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;node.textContent=text||'';return node};
-const imageNode=(src,alt,loading='lazy')=>{const image=document.createElement('img');image.src=src||'';image.alt=alt||'';image.width=1920;image.height=1080;image.loading=loading;image.decoding='async';return image};
+const imageNode=(src,alt,loading='lazy',width,height)=>{const image=document.createElement('img');image.src=src||'';image.alt=alt||'';if(width&&height){image.width=width;image.height=height}image.loading=loading;image.decoding='async';return image};
 function addCaseImage(container,image,layout='third'){
   const button=document.createElement('button');button.type='button';button.className='fig'+(layout==='full'?' wide':'');button.dataset.lightbox=image.path||'';button.dataset.caption=image.caption||image.alt||'';button.setAttribute('aria-label',uiText('نمایش ')+(image.caption||image.alt||uiText('تصویر')));
-  button.append(imageNode(image.path,image.alt||image.caption||uiText('تصویر پروژه')));container.append(button);
+  button.append(imageNode(image.path,image.alt||image.caption||uiText('تصویر پروژه'),image.loading||'lazy',image.width,image.height));container.append(button);
 }
 function renderCaseStudy(project){
   const data=project.case_study;if(!data)return;
@@ -65,10 +65,10 @@ function renderCaseStudy(project){
   document.getElementById('case-industry').textContent=data.industry||'';
   document.getElementById('case-services').textContent=data.services_provided||project.service||'';
   const body=document.getElementById('case-body');body.replaceChildren();
-  if(data.cover_image){const cover=document.createElement('figure');cover.className='cover';cover.append(imageNode(data.cover_image,data.cover_caption||data.title||project.name,'eager'));if(data.cover_caption)cover.append(textNode('figcaption','',data.cover_caption));body.append(cover)}
+  if(data.cover_image){const cover=document.createElement('figure');cover.className='cover';cover.append(imageNode(data.cover_image,data.cover_caption||data.title||project.name,'eager',data.cover_width,data.cover_height));if(data.cover_caption)cover.append(textNode('figcaption','',data.cover_caption));body.append(cover)}
   for(const section of data.sections||[]){
     const sectionNode=document.createElement('section');sectionNode.className='cs-sec';
-    if(section.band_image){const band=document.createElement('button');band.type='button';band.className='band';band.dataset.lightbox=section.band_image;band.dataset.caption=section.band_caption||section.title;band.setAttribute('aria-label',uiText('نمایش تصویر بخش ')+section.title);band.append(imageNode(section.band_image,section.band_caption||section.title));sectionNode.append(band)}
+    if(section.band_image){const band=document.createElement('button');band.type='button';band.className='band';band.dataset.lightbox=section.band_image;band.dataset.caption=section.band_caption||section.title;band.setAttribute('aria-label',uiText('نمایش تصویر بخش ')+section.title);band.append(imageNode(section.band_image,section.band_caption||section.title,'lazy',section.band_width,section.band_height));sectionNode.append(band)}
     const inner=document.createElement('div');inner.className='container';const head=document.createElement('div');head.className='cs-head';
     const eyebrow=textNode('span','eyebrow','');let eyebrowText=section.eyebrow||'';if(section.index_label){const duplicatedPrefix=new RegExp('^\\s*'+section.index_label+'\\s*[·.]?\\s*');eyebrowText=eyebrowText.replace(duplicatedPrefix,'');const index=textNode('span','idx',section.index_label);eyebrow.append(index);eyebrow.append(document.createTextNode(' · '))}eyebrow.append(document.createTextNode(eyebrowText));
     head.append(eyebrow,textNode('h3','',section.title));if(section.lead)head.append(richNode('',section.lead));inner.append(head);
@@ -77,12 +77,12 @@ function renderCaseStudy(project){
     sectionNode.append(inner);body.append(sectionNode);
   }
   if((data.colors||[]).length){const colorSection=document.createElement('section');colorSection.className='cs-sec';const inner=document.createElement('div');inner.className='container';const head=document.createElement('div');head.className='cs-head';head.append(textNode('span','eyebrow',uiText('رنگ')),textNode('h3','', uiText('پالت رنگ برند')));inner.append(head);const palette=document.createElement('ul');palette.className='palette';palette.setAttribute('aria-label',uiText('پالت رنگ برند'));for(const color of data.colors){const li=document.createElement('li');li.style.setProperty('--sw',color.hex);const swatch=textNode('span','sw','');swatch.setAttribute('aria-hidden','true');const meta=document.createElement('span');meta.className='sw-meta';meta.append(textNode('b','',color.name),textNode('code','',color.hex));li.append(swatch,meta);palette.append(li)}inner.append(palette);colorSection.append(inner);body.append(colorSection)}
-  if(data.cover_image){const closing=document.createElement('figure');closing.className='closing';closing.append(imageNode(data.cover_image,data.cover_caption||data.title||project.name));body.append(closing)}
+  if(data.cover_image){const closing=document.createElement('figure');closing.className='closing';closing.append(imageNode(data.cover_image,data.cover_caption||data.title||project.name,'lazy',data.cover_width,data.cover_height));body.append(closing)}
 }
 function renderProjectPreview(project){
   document.getElementById('preview-title').textContent=project.name;
   document.getElementById('preview-description').textContent=project.description||project.service||'';
-  const image=imageNode(project.cover_image,project.name,'eager');document.getElementById('preview-image').replaceChildren(image);
+  const image=imageNode(project.cover_image,project.name,'eager',project.cover_width,project.cover_height);document.getElementById('preview-image').replaceChildren(image);
   document.getElementById('preview-position').textContent='';document.getElementById('preview-prev').hidden=true;document.getElementById('preview-next').hidden=true;
   openDialog(preview);preview.querySelector('.preview-scroll').scrollTop=0;
 }
