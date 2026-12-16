@@ -207,7 +207,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
     border-radius: inherit;
     pointer-events: none;
   }
-  .service-grid .service-icon svg { position: relative; z-index: 1; stroke-width: 1.9; }
+  .service-grid .service-icon svg { position: relative; z-index: 1; stroke-width: 1.5; }
 }
 
 @media (max-width: 420px) {
@@ -337,7 +337,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
 .project-carousel-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 0 12px; color:var(--muted); font-size:14px; }
 .project-carousel-controls>div { display:flex; gap:6px; }
 .project-carousel-controls button { display:grid; place-items:center; width:40px; height:36px; border:1px solid var(--border); border-radius:11px; background:var(--bg); color:var(--fg); cursor:pointer; transition:border-color .2s,background-color .2s,color .2s; }
-.project-carousel-controls button svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.project-carousel-controls button svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
 .project-carousel-controls button:hover:not(:disabled) { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 8%,var(--bg)); color:var(--accent); }
 .project-carousel-controls button:disabled { opacity:.4; cursor:default; }
 .project-carousel-track { display:grid; grid-auto-flow:column; grid-auto-columns:calc(33.333333% - 9.333333px); grid-template-rows:1fr; gap:14px; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding:2px 1px 8px; direction:rtl; touch-action:auto; }
@@ -513,7 +513,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
 .service-dialog-kicker i { width:4px;height:4px;border-radius:50%;background:var(--accent); }
 .service-dialog-kicker b { color:var(--accent);font-weight:700; }
 .service-dialog-icon { display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--accent);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 24%,transparent); }
-.service-dialog-icon svg { width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.service-dialog-icon svg { width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round; }
 .service-dialog .dialog-head { position:relative;z-index:1;margin-bottom:8px; }
 .service-dialog .dialog-head h2 { font-size:clamp(25px,4vw,34px);line-height:1.55; }
 .service-dialog-description { position:relative;z-index:1;max-width:48ch;margin:0 0 22px;color:var(--muted);font-size:16px; }
