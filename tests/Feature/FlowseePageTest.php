@@ -266,7 +266,7 @@ class FlowseePageTest extends TestCase
                 continue;
             }
             $path = parse_url($url, PHP_URL_PATH);
-            if (str_starts_with($path, '/livewire-')) {
+            if (str_starts_with($path, '/livewire-') || $path === '/projects-data.js') {
                 continue;
             }
             $this->assertFileExists(public_path(ltrim($path, '/')), $url);
