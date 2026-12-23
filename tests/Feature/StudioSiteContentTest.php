@@ -52,7 +52,7 @@ class StudioSiteContentTest extends TestCase
         $this->get('/projects/ebrahimi')->assertOk()->assertViewIs('case-study');
         $this->get('/?case=ebrahimi')->assertOk()
             ->assertSee('data-project-slug="ebrahimi"', false)
-            ->assertSee('window.projectsData', false);
+            ->assertSee('projects-data.js', false);
     }
 
     public function test_site_content_api_is_limited_to_the_primary_studio_superadmin(): void
