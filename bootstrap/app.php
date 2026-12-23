@@ -1,6 +1,7 @@
 <?php
 
 use App\Console\Commands\CreateFlowseeAdmin;
+use App\Http\Middleware\CanonicalHost;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         CreateFlowseeAdmin::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(CanonicalHost::class);
         $middleware->web(append: [SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

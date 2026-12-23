@@ -224,8 +224,6 @@
 <div class="lightbox-viewport" id="lightbox-viewport" tabindex="0" aria-label="{{ __('تصویر بزرگ‌شده؛ برای حرکت از کلیدهای جهت استفاده کنید') }}" data-od-id="image-zoom-viewport"><img id="lightbox-img" width="1920" height="1080" alt=""></div>
 </dialog>
 
-<script>
-window.projectsData = @json($projectsData);
-</script>
+<script defer src="{{ app()->getLocale() === 'en' ? '/en/projects-data.js' : '/projects-data.js' }}?v={{ \App\Support\AssetVersion::hash('assets/js/site.js') }}"></script>
 
 @endsection

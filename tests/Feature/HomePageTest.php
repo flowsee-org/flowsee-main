@@ -56,8 +56,20 @@ class HomePageTest extends TestCase
     {
         $response = $this->get('/');
         $response->assertOk();
-        $response->assertSee('window.projectsData = ', false);
+        $response->assertSee('/projects-data.js', false);
         $response->assertDontSee('window.projectsData = {!!', false);
+
+        $script = $this->get('/projects-data.js');
+        $script->assertOk();
+        $script->assertSee('window.projectsData = ', false);
+        $script->assertDontSee('{!!', false);
+    }
+
+    public function test_www_and_http_requests_redirect_to_canonical_https_host(): void
+    {
+        $this->get('http://www.flowsee.ir/')->assertStatus(301)->assertRedirect('https://flowsee.ir/');
+        $this->get('http://flowsee.ir/blog')->assertStatus(301)->assertRedirect('https://flowsee.ir/blog');
+        $this->get('https://flowsee.ir/')->assertOk();
     }
 
     public function test_projects_data_is_rendered_as_json_array_not_double_encoded_string(): void
@@ -70,8 +82,11 @@ class HomePageTest extends TestCase
 
         $response = $this->get('/');
         $response->assertOk();
+        $response->assertSee('/projects-data.js', false);
 
-        $this->assertSame(1, preg_match('/window\.projectsData = (.+);/', $response->getContent(), $matches));
+        $script = $this->get('/projects-data.js');
+        $script->assertOk();
+        $this->assertSame(1, preg_match('/window\.projectsData = (.+);/', $script->getContent(), $matches));
         $projectsData = json_decode($matches[1], true, flags: JSON_THROW_ON_ERROR);
 
         $this->assertIsArray($projectsData);

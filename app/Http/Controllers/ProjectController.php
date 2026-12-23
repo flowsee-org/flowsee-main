@@ -205,6 +205,101 @@ class ProjectController extends Controller
     }
 
     /**
+     * Serve the portfolio data as an external, cacheable script.
+     */
+    public function projectsData()
+    {
+        $projects = Project::with([
+            'service',
+            'caseStudy.colors',
+            'caseStudy.sections.steps',
+            'caseStudy.sections.images',
+            'galleryImages',
+        ])
+            ->where('is_active', true)
+            ->orderByRaw('CASE WHEN sort_order > 0 THEN sort_order ELSE 999999 END ASC')
+            ->orderByDesc('is_featured')
+            ->orderByDesc('created_at')
+            ->get();
+
+        $blogPosts = BlogPost::query()
+            ->select(['id', 'blog_category_id', 'title', 'slug', 'excerpt', 'cover_image', 'cover_alt', 'is_featured', 'published_at'])
+            ->with('category')
+            ->where('is_published', true)
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->orderByDesc('is_featured')
+            ->orderByDesc('published_at')
+            ->whereDoesntHave('category', fn ($query) => $query->where('slug', 'programming-stacks'))
+            ->limit(3)
+            ->get();
+
+        $stackPosts = BlogPost::query()
+            ->select(['id', 'slug', 'title', 'cover_image', 'cover_alt'])
+            ->whereHas('category', fn ($query) => $query->where('slug', 'programming-stacks'))
+            ->where('is_published', true)
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->orderBy('id')
+            ->get();
+
+        $projectsData = $projects->map(function ($p) {
+            return [
+                'slug' => $p->slug,
+                'name' => $p->name,
+                'description' => $p->description,
+                'cover_image' => WebsiteMediaUrl::for($p->cover_image),
+                'cover_width' => WebsiteMediaUrl::dimensionsFor($p->cover_image, 1200, 630)[0],
+                'cover_height' => WebsiteMediaUrl::dimensionsFor($p->cover_image, 1200, 630)[1],
+                'service' => $p->service?->title ?? '',
+                'is_featured' => $p->is_featured,
+                'has_case_study' => $p->has_case_study,
+                'case_study' => $p->caseStudy ? [
+                    'title' => $p->caseStudy->title,
+                    'lead' => $p->caseStudy->lead,
+                    'eyebrow' => $p->caseStudy->eyebrow,
+                    'client_name' => $p->caseStudy->client_name,
+                    'industry' => $p->caseStudy->industry,
+                    'services_provided' => $p->caseStudy->services_provided,
+                    'cover_image' => WebsiteMediaUrl::for($p->caseStudy->cover_image),
+                    'cover_width' => WebsiteMediaUrl::dimensionsFor($p->caseStudy->cover_image, 1200, 630)[0],
+                    'cover_height' => WebsiteMediaUrl::dimensionsFor($p->caseStudy->cover_image, 1200, 630)[1],
+                    'cover_caption' => $p->caseStudy->cover_caption,
+                    'theme_color' => $p->caseStudy->theme_color,
+                    'colors' => $p->caseStudy->colors->map(fn($c) => ['name' => $c->name, 'hex' => $c->hex])->all(),
+                    'sections' => $p->caseStudy->sections->map(fn($s) => [
+                        'title' => $s->title,
+                        'lead' => $s->lead,
+                        'eyebrow' => $s->eyebrow,
+                        'index_label' => $s->index_label,
+                        'band_image' => WebsiteMediaUrl::for($s->band_image),
+                        'band_caption' => $s->band_caption,
+                        'steps' => $s->steps->map(fn($st) => ['title' => $st->title, 'description' => $st->description, 'step_number' => $st->step_number])->all(),
+                        'images' => $s->images->map(fn($img) => [
+                            'path' => WebsiteMediaUrl::for($img->path),
+                            'caption' => $img->caption,
+                            'alt' => $img->alt,
+                            'layout' => $img->layout,
+                        ])->all(),
+                    ])->all(),
+                ] : null,
+                'gallery_images' => $p->galleryImages->map(fn($img) => [
+                    'path' => WebsiteMediaUrl::for($img->path),
+                    'caption' => $img->caption,
+                    'alt' => $img->alt,
+                    'layout' => $img->layout,
+                ])->all(),
+            ];
+        })->values()->all();
+        $projectsData = PortfolioLocalization::localize($projectsData, app()->getLocale());
+        return response(
+            'window.projectsData = '.json_encode($projectsData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).';',
+            200,
+            ['Content-Type' => 'application/javascript; charset=utf-8']
+        );
+    }
+
+    /**
      * Display the specified case study.
      */
     public function show(string $slug)

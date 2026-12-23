@@ -37,6 +37,8 @@ Route::get('/blog-sitemap.xml', [BlogController::class, 'sitemap'])->name('blog.
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
+Route::get('/projects-data.js', [ProjectController::class, 'projectsData'])->name('projects.data');
+Route::get('/en/projects-data.js', [ProjectController::class, 'projectsData'])->name('projects.data.en');
 
 Route::redirect('/felosi-home-before-about-v2.html', '/', 301);
 Route::redirect('/felosi-home.html', '/', 301);

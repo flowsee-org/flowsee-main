@@ -163,7 +163,7 @@ class FlowseePageTest extends TestCase
             ->assertSee('aria-label="مشاهدهٔ کیس‌استادی اکسلوت"', false)
             ->assertSee('مشاهدهٔ کیس‌استادی EBRAHIMI')
             ->assertDontSee('id="articles"', false)
-            ->assertSee('window.projectsData', false)
+            ->assertSee('projects-data.js', false)
             ->getContent();
 
         $this->assertStringContainsString('function renderCaseStudy(project)', file_get_contents(public_path('assets/js/site.js')));
@@ -183,7 +183,7 @@ class FlowseePageTest extends TestCase
             ->assertSee('name="robots" content="index,follow,max-image-preview:large"', false)
             ->assertSee('BreadcrumbList', false)
             ->assertSee('aria-label="مسیر صفحه"', false);
-        $this->get('/?case=ebrahimi')->assertOk()->assertSee('window.projectsData', false);
+        $this->get('/?case=ebrahimi')->assertOk()->assertSee('projects-data.js', false);
         $this->get('/projects/exloot')->assertOk()
             ->assertViewIs('case-study')
             ->assertSee('اکسلوت؛ خریدوفروش امن‌تر در بازار آیتم‌های بازی')
