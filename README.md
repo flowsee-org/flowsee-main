@@ -1,5 +1,3 @@
-[فارسی](README.fa.md)
-
 # Flowsee Studio
 
 The Persian, right-to-left website for Flowsee Studio, built with Laravel and PHP to showcase the studio's services, portfolio, and a standalone case study.
