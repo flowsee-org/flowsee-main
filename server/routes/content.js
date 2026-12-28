@@ -260,7 +260,7 @@ function replaceMarkers(template, head, payload) {
 function renderHomeDocument(req, settings, content, seo) {
   const template = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
   const head = buildHomeHead(req, settings, seo);
-  const withBase = template.replace('<head>', '<head>\n  <base href="/">');
+  const withBase = template.replace('<head>', '<head>\n  <base href="/space/">');
   return replaceMarkers(withBase, head, { site: settings, content, plans: content.membership?.plans || {} });
 }
 

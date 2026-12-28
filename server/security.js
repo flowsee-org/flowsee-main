@@ -380,7 +380,7 @@ export function absoluteUrl(req, value) {
   if (!value) return '';
   if (/^https?:\/\//i.test(value)) return value;
   const base = siteUrl(req);
-  return `${base}${value.startsWith('/') ? '' : '/'}${value}`;
+  return `${base}${value.startsWith('/') ? '' : '/'}${value}`.replace(/^\/space/, '');
 }
 
 export async function audit(req, action, entityType = null, entityId = null, details = {}) {
