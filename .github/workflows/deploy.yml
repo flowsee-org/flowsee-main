@@ -7,6 +7,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    if: ${{ secrets.VPS_HOST != '' }}
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@master
@@ -18,5 +19,7 @@ jobs:
           script: |
             cd /var/www/flowsee-space
             git pull origin main
+            cd space
             npm install --production
-            pm2 restart flowsee-space
+            npm run db:migrate
+            pm2 restart flowsee-space || pm2 start server/index.js --name "flowsee-space"
