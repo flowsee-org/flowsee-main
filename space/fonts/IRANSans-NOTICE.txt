@@ -1,0 +1,7 @@
+IRANSans (IRAN Sans-Serif) v4.0
+Author: Moslem Ebrahimi — FontIran (fontiran.com)
+Copyright: FontIran. IRANSans is proprietary/commercial software; use of the font is
+subject to FontIran's license terms (https://fontiran.com).
+
+Webfont files in this folder (regular, medium, bold) were sourced from the npm package
+"iransans@1.0.0" and are self-hosted for this website.
