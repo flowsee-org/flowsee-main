@@ -66,8 +66,7 @@ class SiteSeoTest extends TestCase
         foreach (['/', '/en'] as $url) {
             $this->get($url)->assertOk()->assertSee('hreflang="fa"', false)->assertSee('hreflang="en"', false);
         }
-        $this->get('/product/e-learning')->assertOk()->assertDontSee('hreflang="en"', false)
-            ->assertDontSee('/en/product/e-learning', false);
+        $this->get('/product/e-learning')->assertNotFound();
     }
 
     public function test_untranslated_article_alias_redirects_without_counting_an_extra_view(): void
@@ -89,7 +88,7 @@ class SiteSeoTest extends TestCase
         }
         $response = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
             ->assertSee('https://flowsee.ir/projects/published')->assertSee('https://flowsee.ir/en')
-            ->assertSee('https://flowsee.ir/qazvin-beauty')->assertSee('https://flowsee.ir/product/e-learning')
+            ->assertDontSee('/qazvin-beauty')->assertDontSee('/product/e-learning')
             ->assertDontSee('/projects/draft')->assertDontSee('/projects/inactive')->assertSee('https://flowsee.ir/projects/mapi-shop');
         $this->assertNotFalse(simplexml_load_string($response->getContent()));
         $this->get('/en/projects/published')->assertStatus(301)->assertRedirect('/projects/published');
@@ -97,13 +96,10 @@ class SiteSeoTest extends TestCase
         $this->get('/')->assertOk()->assertSee('/projects/published"', false)->assertDontSee('/projects/draft"', false);
     }
 
-    public function test_landing_page_structured_data_is_json_and_font_preloads_match_the_stylesheet(): void
+    public function test_removed_extra_landings_return_not_found(): void
     {
-        $html = $this->get('/qazvin-beauty')->assertOk()->assertDontSee('.ttf', false)->getContent();
-        preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $match);
-        $data = json_decode($match[1], true, flags: JSON_THROW_ON_ERROR);
-        $this->assertSame('Service', $data['@type']);
-        $this->assertSame('https://flowsee.ir/qazvin-beauty', $data['url']);
+        $this->get('/qazvin-beauty')->assertNotFound();
+        $this->get('/product/e-learning')->assertNotFound();
     }
 
     public function test_article_logos_are_local_and_editor_content_and_unknown_images_remain_intact(): void

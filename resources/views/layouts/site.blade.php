@@ -72,7 +72,7 @@ try {
 @endunless
 @yield('content')
 @if(app()->getLocale() === 'en')<script>window.flowseeTranslations = @json(\Illuminate\Support\Facades\Lang::get('client'));</script>@endif
-@unless(request()->routeIs('product.e-learning'))<script defer src="{{ asset('assets/js/site.js') }}?v={{ \App\Support\AssetVersion::hash('assets/js/site.js') }}"></script>@endunless
+<script defer src="{{ asset('assets/js/site.js') }}?v={{ \App\Support\AssetVersion::hash('assets/js/site.js') }}"></script>
 <script>
     // Clarity loads after the page is interactive so it never competes with first paint.
     (function(c,l,a,r,i){
