@@ -7,9 +7,21 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: ${{ secrets.VPS_HOST != '' }}
     steps:
+      - name: Check VPS secrets
+        id: check
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [[ -n "$VPS_HOST" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "VPS_HOST secret is not configured; skipping Space deploy."
+          fi
+
       - name: Deploy via SSH
+        if: steps.check.outputs.configured == 'true'
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.VPS_HOST }}
