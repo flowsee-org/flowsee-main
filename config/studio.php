@@ -28,4 +28,29 @@ return [
 
     'base_url' => env('STUDIO_BASE_URL', 'https://studio.flowsee.ir'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Studio App Identifier
+    |--------------------------------------------------------------------------
+    |
+    | App ID segment used in Studio API routes (/api/apps/{app_id}/...).
+    | Defaults to "studio" to match the production Studio client.
+    |
+    */
+
+    'app_id' => env('STUDIO_APP_ID', 'studio'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Studio Session Cache TTL (seconds)
+    |--------------------------------------------------------------------------
+    |
+    | Short-lived cache for verified Studio identities so repeated management
+    | requests avoid redundant server-to-server round-trips. Failed checks
+    | (401/403/5xx) are never cached. Set to 0 to disable caching.
+    |
+    */
+
+    'session_cache_ttl' => (int) env('STUDIO_SESSION_CACHE_TTL', 45),
+
 ];

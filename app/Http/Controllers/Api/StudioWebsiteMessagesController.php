@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Lead;
+use App\Support\StudioAuthBridge;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
 
 class StudioWebsiteMessagesController extends Controller
 {
@@ -93,54 +93,6 @@ class StudioWebsiteMessagesController extends Controller
 
     private function authorizeStudioSuperadmin(Request $request): ?JsonResponse
     {
-        $token = $request->bearerToken();
-        if (! $token) {
-            return response()->json(['message' => 'Studio sign-in required.'], 401);
-        }
-
-        // Verify the current Studio session server-side; never trust client-supplied roles.
-        try {
-            $identityResponse = Http::connectTimeout(3)
-                ->timeout(6)
-                ->acceptJson()
-                ->withToken($token)
-                ->get($this->studioSessionUrl());
-        } catch (\Throwable $exception) {
-            report($exception);
-
-            return response()->json(['message' => 'Could not verify Studio session.'], 503);
-        }
-
-        if ($identityResponse->status() === 401 || $identityResponse->status() === 403) {
-            return response()->json(['message' => 'Studio session expired or invalid.'], 401);
-        }
-
-        if (! $identityResponse->successful()) {
-            return response()->json(['message' => 'Could not verify Studio session.'], 503);
-        }
-
-        $identity = $identityResponse->json();
-        if (! is_array($identity)) {
-            return response()->json(['message' => 'Studio identity is invalid.'], 403);
-        }
-
-        $role = $identity['role'] ?? null;
-        $email = is_string($identity['email'] ?? null) ? $identity['email'] : '';
-        $modules = is_array($identity['module_access'] ?? null) ? $identity['module_access'] : [];
-
-        $isPrimarySuperadmin = $role === 'superadmin' && $email && mb_strtolower($email) === mb_strtolower((string) config('studio.admin_email'));
-        $hasModuleAccess = in_array('website-messages', $modules);
-
-        if (! $isPrimarySuperadmin && ! $hasModuleAccess) {
-            return response()->json(['message' => 'Studio superadmin access required.'], 403);
-        }
-
-        return null;
-    }
-
-    private function studioSessionUrl(): string
-    {
-        return rtrim((string) config('studio.base_url'), '/')
-            .'/api/apps/flowsee-preview/entities/User/me';
+        return StudioAuthBridge::authorize($request, ['website-messages']);
     }
 }

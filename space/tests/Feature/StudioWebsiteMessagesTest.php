@@ -14,7 +14,7 @@ class StudioWebsiteMessagesTest extends TestCase
     public function test_studio_superadmin_can_read_messages_without_a_separate_flowsee_account(): void
     {
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([
                 'email' => 'ceo@flowsee.local',
                 'role' => 'superadmin',
             ], 200),
@@ -29,7 +29,7 @@ class StudioWebsiteMessagesTest extends TestCase
     public function test_non_superadmin_is_denied(): void
     {
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([
                 'email' => 'admin@example.test',
                 'role' => 'admin',
             ], 200),
@@ -43,7 +43,7 @@ class StudioWebsiteMessagesTest extends TestCase
     public function test_other_studio_superadmin_is_denied(): void
     {
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([
                 'email' => 'google.demo@flowsee.local',
                 'role' => 'superadmin',
             ], 200),
@@ -57,7 +57,7 @@ class StudioWebsiteMessagesTest extends TestCase
     public function test_admin_can_read_filtered_messages_without_private_tracking_fields(): void
     {
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([
                 'email' => 'ceo@flowsee.local',
                 'role' => 'superadmin',
             ], 200),
@@ -96,7 +96,7 @@ class StudioWebsiteMessagesTest extends TestCase
     public function test_expired_studio_session_and_preflight_behavior(): void
     {
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([], 401),
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([], 401),
         ]);
 
         $this->getJson('/api/studio/website-messages', [
@@ -118,7 +118,7 @@ class StudioWebsiteMessagesTest extends TestCase
         config(['studio.admin_email' => 'owner@flowsee.local']);
 
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([
                 'email' => 'owner@flowsee.local',
                 'role' => 'superadmin',
             ], 200),
@@ -134,7 +134,7 @@ class StudioWebsiteMessagesTest extends TestCase
         config(['studio.admin_email' => 'owner@flowsee.local']);
 
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([
                 'email' => 'ceo@flowsee.local',
                 'role' => 'superadmin',
             ], 200),
@@ -150,7 +150,7 @@ class StudioWebsiteMessagesTest extends TestCase
         config(['cors.allowed_origins' => ['https://studio.flowsee.ir', 'http://localhost:5173']]);
 
         Http::fake([
-            'studio.flowsee.ir/api/apps/flowsee-preview/entities/User/me' => Http::response([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([
                 'email' => 'ceo@flowsee.local',
                 'role' => 'superadmin',
             ], 200),
@@ -167,5 +167,49 @@ class StudioWebsiteMessagesTest extends TestCase
             'Origin' => 'https://evil.example.test',
         ])->assertOk()
             ->assertHeaderMissing('Access-Control-Allow-Origin');
+    }
+
+    public function test_studio_app_id_is_configurable_and_verified_sessions_are_cached(): void
+    {
+        config([
+            'studio.app_id' => 'custom-studio',
+            'studio.session_cache_ttl' => 60,
+        ]);
+
+        Http::fake([
+            'studio.flowsee.ir/api/apps/custom-studio/entities/User/me' => Http::response([
+                'email' => 'ceo@flowsee.local',
+                'role' => 'superadmin',
+            ], 200),
+        ]);
+
+        $this->getJson('/api/studio/website-messages', [
+            'Authorization' => 'Bearer cache-test-token',
+        ])->assertOk();
+
+        $this->getJson('/api/studio/website-messages', [
+            'Authorization' => 'Bearer cache-test-token',
+        ])->assertOk();
+
+        Http::assertSentCount(1);
+    }
+
+    public function test_failed_studio_session_checks_are_never_cached(): void
+    {
+        config(['studio.session_cache_ttl' => 60]);
+
+        Http::fake([
+            'studio.flowsee.ir/api/apps/studio/entities/User/me' => Http::response([], 401),
+        ]);
+
+        $this->getJson('/api/studio/website-messages', [
+            'Authorization' => 'Bearer bad-token-never-cache',
+        ])->assertUnauthorized();
+
+        $this->getJson('/api/studio/website-messages', [
+            'Authorization' => 'Bearer bad-token-never-cache',
+        ])->assertUnauthorized();
+
+        Http::assertSentCount(2);
     }
 }
